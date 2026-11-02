@@ -1,0 +1,22 @@
+# Raw EEG/fMRI data and preprocessed datasets
+EEG1/
+EEG2/
+fMRI/
+NODDI_h5/
+part5_demo/
+*.eeg
+*.dat
+*.nii
+*.nii.gz
+*.h5
+
+# Training outputs and checkpoints
+runs/
+runs_*/
+*.pth
+*.pt
+
+# macOS archive metadata
+__MACOSX/
+.DS_Store
+._*
