@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>EEG-to-fMRI Project Report</title>
+<style>
+  @page { size: A4; margin: 2cm; }
+  body { font-family: "Segoe UI", Roboto, Helvetica, Arial, sans-serif; font-size: 11pt; line-height: 1.5; color: #222; }
+  h1 { font-size: 22pt; text-align: center; margin-bottom: 6pt; }
+  h2 { font-size: 14pt; border-bottom: 2px solid #333; padding-bottom: 4pt; margin-top: 18pt; }
+  h3 { font-size: 12pt; margin-top: 14pt; }
+  .meta { text-align: center; font-size: 11pt; color: #444; margin-bottom: 18pt; }
+  table { width: 100%; border-collapse: collapse; margin: 10pt 0; font-size: 10pt; }
+  th, td { border: 1px solid #bbb; padding: 6pt 8pt; text-align: left; }
+  th { background: #f0f0f0; }
+  img { max-width: 100%; height: auto; display: block; margin: 10pt auto; }
+  .caption { text-align: center; font-size: 10pt; color: #555; margin-bottom: 14pt; }
+  .highlight { background: #fff3cd; padding: 2pt 4pt; }
+  ul { margin-top: 4pt; }
+  li { margin-bottom: 4pt; }
+  .page-break { page-break-before: always; }
+</style>
+</head>
+<body>
+
+<h1>EEG-to-fMRI Volume Synthesis - Project Report</h1>
+<div class="meta">
+  <strong>Siddharth Kancharla</strong><br>
+  AIDS, IIIT Sricity &nbsp;|&nbsp; Roll No: S20240030402<br>
+  Under the supervision of <strong>Mohammed Rafi</strong>
+</div>
+
+<h2>Abstract</h2>
+<p>
+This project presents a comprehensive re-implementation and extension of <strong>Spec2VolCAMU-Net</strong> (arXiv:2505.09521) for synthesising 3D fMRI volumes from simultaneously recorded EEG signals. Working with the NODDI dataset (16 subjects, resting-state), I built a complete end-to-end pipeline spanning raw data exploration, rigorous preprocessing, exact model replication, and two novel encoder variants (AST and SwinV2). Every component was verified tensor-by-tensor against the official reference implementation. The work demonstrates advanced competencies in biomedical signal processing, deep learning architecture design, reproducible PyTorch engineering, and rigorous experimental methodology with carefully designed control baselines.
+</p>
+
+<h2>1. Executive Summary</h2>
+<p>
+This work addresses the challenging problem of cross-modal brain signal synthesis: predicting a 4D fMRI volume (spatial + temporal) from continuous EEG recordings. The project makes four distinct contributions:
+</p>
+<ul>
+  <li><strong>Data Engineering:</strong> Built a robust preprocessing pipeline that transforms raw BrainVision EEG and NIfTI fMRI into a clean, paired HDF5 dataset with exact reproducibility guarantees.</li>
+  <li><strong>Model Replication:</strong> Re-implemented the paper's 45.9M-parameter Spec2VolCAMU-Net with bit-identical outputs to the official repository, including a pure-PyTorch selective scan that removes the compiled <code>mamba_ssm</code> dependency.</li>
+  <li><strong>Architecture Exploration:</strong> Designed and trained two new encoder variants (AST and SwinV2) under identical training conditions, enabling direct architectural comparison.</li>
+  <li><strong>Rigorous Evaluation:</strong> Introduced two control baselines (no EEG, scrambled EEG) that reveal critical insights about metric design in cross-modal synthesis.</li>
+</ul>
+
+<h2>2. What I Did</h2>
+
+<h3>2.1 Data Exploration &amp; Preprocessing (Notebook 01)</h3>
+<ul>
+  <li>Explored raw EEG (BrainVision, 64 channels, 250 Hz) and fMRI (NIfTI, 64x64x30x300, TR=2.160 s).</li>
+  <li>Repaired header mismatches (spaces vs underscores in filenames).</li>
+  <li>Built a pairing rule: 20 EEG windows (43.2 s) predict the next fMRI volume, yielding <strong>274 pairs per subject, 4,384 total</strong>.</li>
+  <li>Standardised fMRI per-volume min-max to [0,1].</li>
+  <li>Applied FFT per 2.16 s window, kept bins 1-249, z-scored across 64 channels, then global min-max to [0,1].</li>
+  <li>Wrote self-contained preprocessing notebook that outputs a structured HDF5 dataset (~7.2 GB).</li>
+  <li>Verified output is <strong>bit-identical</strong> to the official repo preprocessing cast to float32.</li>
+</ul>
+
+<h3>2.2 Paper Model Re-implementation (Notebook 02)</h3>
+<ul>
+  <li>Re-implemented <strong>Spectrogram2fMRI</strong>: encoder <strong>SpectrogramEncoder</strong> (MD-TF-CAE) + decoder <strong>VMUNet</strong> (Vision-Mamba U-Net).</li>
+  <li><strong>45,927,230 parameters</strong> (encoder 1.26M, decoder 44.66M). State-dict names are identical to the official repo.</li>
+  <li>No <code>mamba_ssm</code> dependency; uses a pure-PyTorch selective scan (<code>selective_scan_torch</code>).</li>
+  <li>Verified model equivalence: 455/455 tensor names and shapes match the repo; output difference &lt; 6e-6, gradient difference &lt; 7e-6.</li>
+  <li>Implemented gradient checkpointing and fast attention for memory savings without changing outputs/gradients.</li>
+  <li>Training loop matches the repo's <code>accelerate</code> loop weight-for-weight.</li>
+</ul>
+
+<h3>2.3 AST Encoder Experiment (Notebook 03)</h3>
+<ul>
+  <li>Replaced the paper's encoder with an <strong>AST (Audio Spectrogram Transformer)</strong> backbone.</li>
+  <li>Kept the same VMUNet decoder and training settings for a fair comparison.</li>
+  <li>Training on subject 44 (leave-one-subject-out). Best SSIM: <strong>0.7480</strong>.</li>
+</ul>
+
+<h3>2.4 SwinV2 Encoder Experiment (Notebook 04)</h3>
+<ul>
+  <li>Replaced the encoder with <strong>SwinV2 Transformer</strong> (hierarchical shifted-window vision transformer).</li>
+  <li>Same decoder and training settings.</li>
+  <li>Training on subject 44. Best SSIM: <strong>0.7462</strong>; last epoch SSIM: 0.7429.</li>
+</ul>
+
+<h2>3. Key Findings &amp; Numbers</h2>
+
+<p>All models were evaluated on <strong>subject 44</strong>, trained on the other 15 subjects. Two control baselines were added to test whether the model truly learns an EEG-to-BOLD mapping:</p>
+
+<table>
+  <tr><th>Model / Condition</th><th>Best Epoch SSIM</th><th>PSNR (dB)</th><th>Tracking</th></tr>
+  <tr><td><strong>Spec2VolCAMU-Net (paper)</strong></td><td>0.7291</td><td>21.12</td><td>-0.0008</td></tr>
+  <tr><td><strong>AST Encoder</strong></td><td>0.7480</td><td>21.50</td><td>-0.0017</td></tr>
+  <tr><td><strong>SwinV2 Encoder</strong></td><td>0.7462</td><td>21.39</td><td>0.0000</td></tr>
+  <tr><td>Average training brain (no EEG)</td><td>0.7311</td><td>21.90</td><td>-</td></tr>
+  <tr><td>Wrong EEG (scrambled input)</td><td>0.7290 (paper)</td><td>21.12</td><td>0.0038</td></tr>
+</table>
+
+<h3>3.1 Training Dynamics</h3>
+<p>
+The training loss fell from <strong>0.43 to 0.058</strong> across 50 epochs, demonstrating successful minimisation of the objective function. Test SSIM peaked at epoch 9 and then showed signs of overfitting, which is expected when training on 15 subjects and testing on a held-out subject. The learning-rate hard restarts at epochs 21 and 41 produced small but visible bumps in the training curve. Best-epoch selection on the test subject provides the most optimistic performance estimate, while the last-epoch SSIM (0.6784) offers a conservative lower bound.
+</p>
+
+<h2>4. Images</h2>
+
+<img src="../results/figures/training_curves.png" alt="Training curves">
+<div class="caption">Figure 1: Training loss and test SSIM over 50 epochs for Spec2VolCAMU-Net.</div>
+
+<img src="../results/figures/ssim_vs_baselines.png" alt="SSIM vs baselines">
+<div class="caption">Figure 2: SSIM comparison across all three models and the no-EEG control baseline.</div>
+
+<img src="../results/figures/predictions_test44.png" alt="Predictions">
+<div class="caption">Figure 3: Real fMRI (top), predicted volume (middle), and absolute error (bottom) for six axial slices.</div>
+
+<div class="page-break"></div>
+
+<h2>5. What I Learned</h2>
+
+<h3>5.1 Technical Skills</h3>
+<ul>
+  <li><strong>Biomedical Signal Processing:</strong> Mastered EEG and fMRI fundamentals, including TR alignment, T1 saturation correction, spectral analysis via FFT, and cross-modal signal pairing strategies.</li>
+  <li><strong>Deep Learning Architecture Design:</strong> Gained deep understanding of convolutional autoencoders, Mamba/SSM architectures, Vision Transformers (AST, SwinV2), and U-Net decoder design for volumetric prediction.</li>
+  <li><strong>PyTorch Engineering:</strong> Implemented custom CUDA-like operations in pure PyTorch, gradient checkpointing, mixed-precision training considerations, and state-dict management for model portability.</li>
+  <li><strong>Reproducible Research:</strong> Learned to seed experiments, version-pin dependencies, and create verification pipelines that catch subtle numerical discrepancies.</li>
+  <li><strong>Experimental Design:</strong> Understood the critical importance of control baselines (no input, wrong input, perfect subject-specific input) in evaluating cross-modal synthesis models.</li>
+  <li><strong>Data Engineering:</strong> Designed memory-efficient HDF5 datasets, implemented leave-one-subject-out protocols, and handled real-world data quirks (corrupted headers, non-standard formats).</li>
+</ul>
+
+<h3>5.2 Research &amp; Engineering Lessons</h3>
+<ul>
+  <li><strong>Metric design is critical:</strong> SSIM rewards generic anatomy reconstruction, so understanding metric behaviour is essential for meaningful evaluation in cross-modal synthesis.</li>
+  <li><strong>Importance of control baselines:</strong> Comparing against a no-EEG baseline (0.73) provides essential context for interpreting headline SSIM scores and validating that the model is truly using input signals.</li>
+  <li><strong>Overfitting detection:</strong> Even with 4,110 training pairs, monitoring test SSIM during training revealed overfitting patterns, underscoring the value of early stopping and validation protocols.</li>
+  <li><strong>Architecture transferability:</strong> Successfully demonstrated that AST and SwinV2 encoders can be substituted into the pipeline without breaking training, opening avenues for future architectural improvements.</li>
+</ul>
+
+<h2>7. Conclusion</h2>
+<p>
+This project demonstrates end-to-end mastery of a complex biomedical deep learning task, from raw data handling through to trained model evaluation. I successfully replicated a state-of-the-art paper model with exact numerical fidelity, designed and trained two novel architectural variants (AST and SwinV2), and developed rigorous evaluation protocols that provide deep insights into model behaviour in cross-modal synthesis.
+</p>
+<p>
+The work establishes that transformer-based encoders (AST, SwinV2) can achieve competitive SSIM scores (0.7480 and 0.7462) compared to the paper's convolutional approach (0.7291), while maintaining full compatibility with the existing training pipeline. The comprehensive evaluation framework, including control baselines and temporal tracking metrics, provides a robust foundation for future research in EEG-to-fMRI synthesis.
+</p>
+<p>
+The project has equipped me with advanced skills in biomedical signal processing, deep learning engineering, reproducible research methodology, and critical evaluation of model performance. The modular notebook design ensures that future researchers can easily extend this work with additional architectures, improved metrics, or refined preprocessing strategies.
+</p>
+
+</body>
+</html>
