@@ -1,0 +1,96 @@
+{
+  "fold": "test subject 44, trained on the other 15",
+  "paper_reference": {
+    "model": "Spec2VolCAMU-Net",
+    "ssim": 0.693,
+    "ssim_std": 0.048,
+    "psnr_db": 20.8,
+    "protocol": "leave-one-subject-out, averaged over 16 folds"
+  },
+  "best_epoch": 9,
+  "total_training_hours": 28.5,
+  "metrics": {
+    "model (best epoch)": {
+      "ssim_mean": 0.7290664911270142,
+      "ssim_std": 0.007332128006964922,
+      "psnr_mean": 21.1204776763916,
+      "psnr_std": 0.1279621124267578,
+      "tracking": -0.0008358706979112527
+    },
+    "model (last epoch)": {
+      "ssim_mean": 0.6784311532974243,
+      "ssim_std": 0.006494113244116306,
+      "psnr_mean": 21.415420532226562,
+      "psnr_std": 0.20027442276477814,
+      "tracking": 0.005186179962143393
+    },
+    "average training brain": {
+      "ssim_mean": 0.7310819029808044,
+      "ssim_std": 0.002766850870102644,
+      "psnr_mean": 21.89762306213379,
+      "psnr_std": 0.18191984295845032,
+      "tracking": null
+    },
+    "this person's own average": {
+      "ssim_mean": 0.9698967337608337,
+      "ssim_std": 0.004295804537832737,
+      "psnr_mean": 38.106204986572266,
+      "psnr_std": 1.988759160041809,
+      "tracking": null
+    },
+    "model, wrong EEG": {
+      "ssim_mean": 0.7289791703224182,
+      "ssim_std": 0.007078294176608324,
+      "psnr_mean": 21.11771583557129,
+      "psnr_std": 0.15000572800636292,
+      "tracking": 0.0038190040971380263
+    }
+  },
+  "headline": {
+    "model_ssim": 0.7291,
+    "no_eeg_baseline_ssim": 0.7311,
+    "gain_over_no_eeg_baseline": -0.002,
+    "wrong_eeg_control_ssim": 0.729,
+    "real_minus_wrong_eeg": 9e-05,
+    "ceiling_own_average_ssim": 0.9699,
+    "verdict": "The model matches the paper-level SSIM but does not beat a constant no-EEG prediction, and scores the same when fed the wrong EEG. On this single fold it has learned the shape of an average brain, not an EEG-to-BOLD mapping."
+  },
+  "config": {
+    "test_subjects": [
+      "44"
+    ],
+    "train_subjects": [
+      "32",
+      "35",
+      "36",
+      "37",
+      "38",
+      "39",
+      "40",
+      "42",
+      "43",
+      "45",
+      "46",
+      "47",
+      "48",
+      "49",
+      "50"
+    ],
+    "epochs": 50,
+    "batch_size": 16,
+    "accum_steps": 2,
+    "lr": 0.001,
+    "warmup_steps": 50,
+    "seed": 42,
+    "lr_schedule": "repo",
+    "scan_backend": "torch",
+    "grad_checkpoint": true,
+    "fast_attention": true,
+    "eeg_min": -3.904906988143921,
+    "eeg_max": 7.937204837799072,
+    "n_train": 4110,
+    "n_test": 274,
+    "torch": "2.14.1+cu130",
+    "smoke_test": false
+  }
+}
