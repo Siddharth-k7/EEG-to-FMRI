@@ -1,0 +1,89 @@
+{
+  "project": "EEG to fMRI volume synthesis (Spec2VolCAMU-Net, NODDI dataset)",
+  "author": "Siddharth Kancharla",
+  "roll_no": "S20240030402",
+  "guide": "Rafi Sir",
+
+  "checkpoint": {
+    "file": "best_model.pth",
+    "format": "plain PyTorch state_dict (OrderedDict), 455 tensors, float32",
+    "sha256": "c07995385f8a8f31a8ab62a1d840845524d53b99b2546ef3cc37485116badfc8",
+    "size_bytes": 183898136,
+    "selected_by": "highest test SSIM over 50 epochs (epoch 9 of 50)",
+    "note": "final_model.pth (last epoch) is also kept in runs/test_44/ - see results_summary.md for why the two differ"
+  },
+
+  "model": {
+    "class": "Spectrogram2fMRI",
+    "module": "spec2vol_model.py",
+    "total_parameters": 45927230,
+    "encoder_parameters": 1264064,
+    "decoder_parameters": 44663166,
+    "constructor_defaults": {
+      "in_dim": 20,
+      "out_dim": 30,
+      "hidden_dim": 256,
+      "scan_backend": "torch",
+      "grad_checkpoint": false,
+      "fast_attention": true
+    },
+    "input_shape": [20, 64, 249],
+    "input_range": "0 to 1",
+    "output_shape": [30, 64, 64],
+    "output_range": "unbounded - no sigmoid. Clip to 0-1 before display or scoring."
+  },
+
+  "preprocessing": {
+    "eeg_sampling_rate_hz": 250,
+    "eeg_channels": 64,
+    "eeg_channel_note": "index 31 is ECG (heartbeat), not a scalp electrode. Kept, as in the paper.",
+    "tr_seconds": 2.16,
+    "fft_window_samples": 540,
+    "fft_bins_kept": [1, 249],
+    "frequency_range_hz": [0.46, 115.3],
+    "bold_shift_volumes": 6,
+    "interval_eeg_windows": 20,
+    "history_seconds": 43.2,
+    "pairing_rule": "pair i = EEG windows i..i+19 -> fMRI volume i+20",
+    "steps_in_order": [
+      "1. drop the first 6 volumes / windows from both streams (T1 saturation)",
+      "2. fMRI: min-max to 0-1 per volume",
+      "3. EEG: FFT magnitude per non-overlapping 2.16 s window, bins 1-249",
+      "4. EEG: z-score across the 64 channels (axis 0), per (frequency, window) cell",
+      "5. EEG: global min-max to 0-1 using eeg_min / eeg_max below"
+    ]
+  },
+
+  "normalisation_constants": {
+    "eeg_min": -3.904906988143921,
+    "eeg_max": 7.937204837799072,
+    "formula": "eeg_01 = (eeg_z - eeg_min) / (eeg_max - eeg_min)",
+    "note": "eeg_max is pinned at sqrt(63) = 7.937 by the maths of a 64-sample z-score. These two numbers were computed over all 16 subjects, including the held-out one."
+  },
+
+  "training": {
+    "dataset": "NODDI (osf.io/94c5t), 16 subjects, resting state",
+    "test_subjects": ["44"],
+    "train_subjects": ["32","35","36","37","38","39","40","42","43","45","46","47","48","49","50"],
+    "n_train_pairs": 4110,
+    "n_test_pairs": 274,
+    "epochs": 50,
+    "batch_size": 16,
+    "accum_steps": 2,
+    "optimizer": "AdamW, lr 1e-3, weight_decay 0.01",
+    "grad_clip": 1.0,
+    "warmup_steps": 50,
+    "lr_schedule": "cosine with hard restarts (repo variant)",
+    "loss": "0.5 * (1 - SSIM) + 0.5 * MSE",
+    "seed": 42,
+    "torch_version": "2.14.1+cu130",
+    "wall_clock_hours": 28.8
+  },
+
+  "runtime_requirements": {
+    "python": ">=3.9",
+    "pip": ["torch>=2.0", "numpy"],
+    "mamba_ssm": "optional - only speeds up the scan on CUDA, does not change outputs",
+    "inference_memory": "about 1.0 GB GPU / 1.5 GB CPU at batch size 1"
+  }
+}
