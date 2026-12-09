@@ -1,0 +1,148 @@
+nohup: ignoring input
+PyTorch : 2.15.0+cu132
+GPU     : NVIDIA RTX 4000 Ada Generation, 19.5 GB
+Data folder   : NODDI_h5_marker_aligned
+Test subject  : ['44']
+Frequency step: 0.4630 Hz per bin, so bins run 0.46 Hz to 115.3 Hz
+Subjects : 16  ['32', '35', '36', '37', '38', '39', '40', '42', '43', '44', '45', '46', '47', '48', '49', '50']
+Pairs    : 4,384  (274 per subject)
+EEG      : (20, 64, 249)   lags=20 channels=64 freq=249
+fMRI     : (30, 64, 64)  slices=30 height=64 width=64
+RAM      : about 7.2 GB as float32
+
+Loaded in 2 s.  EEG (4384, 20, 64, 249)  fMRI (4384, 30, 64, 64)
+EEG range, all subjects : -4.0514 to 7.9372
+EEG range, train only   : -4.0514 to 7.9372
+fMRI range              : 0.00 to 1.00
+Train rows 4,110   Test rows 274
+window k   seconds before volume   note
+-------------------------------------------------------
+    0             42.12                 probably stale
+    1             39.96                 probably stale
+    2             37.80                 probably stale
+    3             35.64                 probably stale
+    4             33.48                 probably stale
+    5             31.32                 probably stale
+    6             29.16                 probably stale
+    7             27.00                 probably stale
+    8             24.84              
+    9             22.68              
+   10             20.52              
+   11             18.36              
+   12             16.20              
+   13             14.04              
+   14             11.88              
+   15              9.72              
+   16              7.56              
+   17              5.40              <- blood flow peaks here
+   18              3.24              
+   19              1.08              
+
+Closest window to the 5.5 s blood-flow peak: k = 17 (5.40 s)
+The baseline treats all 20 of these as interchangeable image channels.
+Scoring functions ready.
+Brain mask keeps 33.3% of voxels (40,929 of 122,880)
+Scoring 274 volumes from subject ['44']
+
+1. average brain (train)      ssim=0.7311  ssim_masked=0.5565  ssim_3d=0.7554  ssim_resid=0.5968  psnr=21.8976  time_r=-0.0000
+2. own average (cheating)     ssim=0.9699  ssim_masked=0.9795  ssim_3d=0.9746  ssim_resid=0.9727  psnr=38.1062  time_r=+0.0000
+3. random train volume        ssim=0.6093  ssim_masked=0.4022  ssim_3d=0.6267  ssim_resid=0.5518  psnr=18.9033  time_r=+0.0013
+
+Published Spec2VolCAMU-Net on NODDI: ssim=0.693  psnr=20.80
+(their number averages all 16 folds, this is one fold, so compare loosely)
+
+Saved to runs_geolagq/controls.json
+The average brain alone explains 0.924 of the energy in every volume.
+name    x      y      z
+Fp1    -0.17  +0.95  +0.26
+Fz     +0.00  +0.50  +0.87
+Oz     +0.00  -0.95  +0.31
+ECG    +0.00  -0.10  -1.20
+TP9    -0.85  -0.30  +0.43
+CPz    +0.00  -0.25  +0.97
+
+64 electrodes placed. Front-most: Fp1, back-most: O1
+Tokens per example : 64 electrodes x 20 lags = 1280
+Token size         : 192
+Brain queries      : 16x16 = 256 of size 256
+Flags              : geometry=True hrf=True template=True head3d=True
+Tokenizer and encoder blocks defined.
+Bridge, decoder and 3D head defined.
+GeoLagQNet defined.
+Parameters : 5,749,711
+   tokenizer  133,760
+   encoder    2,373,888
+   bridge     822,928
+   decoder    2,389,086
+
+Input      : (16, 20, 64, 249)   values 0.09 to 1.00
+Output     : (16, 30, 64, 64)   values -0.00 to 0.81
+Speed      : 0.21 s per batch
+Estimated  : 45 min for 50 epochs
+GPU memory : 5.2 GB peak of 19.5 GB
+Fit on 14 subjects, validate on ['50'], test on ['44']
+epoch   0  loss 0.2003  val_ssim 0.7188  (test 0.7320)  1.0 min
+epoch   1  loss 0.1948  val_ssim 0.7216  (test 0.7333)  1.8 min
+epoch   2  loss 0.1934  val_ssim 0.7238  (test 0.7355)  2.7 min
+epoch   3  loss 0.1926  val_ssim 0.7254  (test 0.7381)  3.6 min
+epoch   4  loss 0.1922  val_ssim 0.7262  (test 0.7407)  4.5 min
+epoch   5  loss 0.1920  val_ssim 0.7262  (test 0.7429)  5.4 min
+epoch   6  loss 0.1919  val_ssim 0.7258  (test 0.7446)  6.2 min
+epoch   7  loss 0.1917  val_ssim 0.7251  (test 0.7460)  7.1 min
+epoch   8  loss 0.1916  val_ssim 0.7242  (test 0.7470)  8.0 min
+epoch   9  loss 0.1916  val_ssim 0.7233  (test 0.7477)  8.9 min
+epoch  10  loss 0.1915  val_ssim 0.7224  (test 0.7481)  9.8 min
+epoch  11  loss 0.1914  val_ssim 0.7217  (test 0.7484)  10.6 min
+epoch  12  loss 0.1913  val_ssim 0.7210  (test 0.7486)  11.5 min
+epoch  13  loss 0.1924  val_ssim 0.7197  (test 0.7484)  12.4 min
+epoch  14  loss 0.1965  val_ssim 0.7172  (test 0.7471)  13.3 min
+epoch  15  loss 0.2006  val_ssim 0.7164  (test 0.7432)  14.2 min
+epoch  16  loss 0.1870  val_ssim 0.7167  (test 0.7422)  15.0 min
+epoch  17  loss 0.1672  val_ssim 0.7158  (test 0.7345)  15.9 min
+epoch  18  loss 0.1384  val_ssim 0.7160  (test 0.7310)  16.8 min
+epoch  19  loss 0.1124  val_ssim 0.7174  (test 0.7308)  17.7 min
+epoch  20  loss 0.0897  val_ssim 0.7173  (test 0.7319)  18.6 min
+epoch  21  loss 0.0755  val_ssim 0.7187  (test 0.7363)  19.4 min
+epoch  22  loss 0.0683  val_ssim 0.7192  (test 0.7416)  20.3 min
+epoch  23  loss 0.0633  val_ssim 0.7183  (test 0.7410)  21.2 min
+epoch  24  loss 0.0595  val_ssim 0.7162  (test 0.7348)  22.1 min
+epoch  25  loss 0.0567  val_ssim 0.7134  (test 0.7264)  23.0 min
+epoch  26  loss 0.0547  val_ssim 0.7103  (test 0.7181)  23.9 min
+epoch  27  loss 0.0526  val_ssim 0.7070  (test 0.7104)  24.7 min
+epoch  28  loss 0.0511  val_ssim 0.7038  (test 0.7033)  25.6 min
+epoch  29  loss 0.0498  val_ssim 0.7006  (test 0.6970)  26.5 min
+epoch  30  loss 0.0485  val_ssim 0.6976  (test 0.6911)  27.4 min
+epoch  31  loss 0.0475  val_ssim 0.6949  (test 0.6860)  28.3 min
+epoch  32  loss 0.0467  val_ssim 0.6925  (test 0.6813)  29.2 min
+epoch  33  loss 0.0460  val_ssim 0.6904  (test 0.6773)  30.0 min
+epoch  34  loss 0.0452  val_ssim 0.6886  (test 0.6737)  30.9 min
+epoch  35  loss 0.0446  val_ssim 0.6870  (test 0.6705)  31.8 min
+epoch  36  loss 0.0441  val_ssim 0.6856  (test 0.6678)  32.7 min
+epoch  37  loss 0.0436  val_ssim 0.6845  (test 0.6654)  33.6 min
+epoch  38  loss 0.0432  val_ssim 0.6835  (test 0.6633)  34.5 min
+epoch  39  loss 0.0429  val_ssim 0.6828  (test 0.6614)  35.3 min
+epoch  40  loss 0.0426  val_ssim 0.6821  (test 0.6598)  36.2 min
+epoch  41  loss 0.0423  val_ssim 0.6816  (test 0.6584)  37.1 min
+epoch  42  loss 0.0421  val_ssim 0.6811  (test 0.6572)  38.0 min
+epoch  43  loss 0.0419  val_ssim 0.6808  (test 0.6562)  38.9 min
+epoch  44  loss 0.0418  val_ssim 0.6804  (test 0.6553)  39.8 min
+epoch  45  loss 0.0417  val_ssim 0.6802  (test 0.6545)  40.6 min
+epoch  46  loss 0.0416  val_ssim 0.6800  (test 0.6539)  41.5 min
+epoch  47  loss 0.0416  val_ssim 0.6798  (test 0.6534)  42.4 min
+epoch  48  loss 0.0416  val_ssim 0.6797  (test 0.6530)  43.3 min
+epoch  49  loss 0.0416  val_ssim 0.6795  (test 0.6527)  44.2 min
+
+Done in 44.2 min. Best validation SSIM 0.7262
+GeoLagQ-Net (clean)           ssim=0.7429  ssim_masked=0.5746  ssim_3d=0.7666  ssim_resid=0.6164  psnr=21.8713  time_r=-0.0015
+1. average brain              ssim=0.7311  ssim_masked=0.5565  ssim_3d=0.7554  ssim_resid=0.5968  psnr=21.8976  time_r=+0.0000
+3. random volume              ssim=0.6093  ssim_masked=0.4022  ssim_3d=0.6267  ssim_resid=0.5518  psnr=18.9033  time_r=+0.0000
+
+legacy best-on-test SSIM (old protocol) : 0.7486
+published Spec2VolCAMU-Net on NODDI      : 0.693  psnr 20.80
+NT-ViT PSNR on NODDI                     : 21.56
+
+SSIM above the no-EEG floor : +0.0118
+Voxel time correlation      : -0.0015  (0 means the EEG was ignored)
+
+Learned blood-flow peaks (s): [4.0, 4.559999942779541, 5.130000114440918, 5.710000038146973, 6.260000228881836, 6.849999904632568, 7.420000076293945, 7.96999979019165]
+Biology says 4 to 6 s. If the model landed there on its own, say so in the paper.
