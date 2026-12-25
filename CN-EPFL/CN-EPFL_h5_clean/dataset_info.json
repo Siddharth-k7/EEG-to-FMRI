@@ -1,0 +1,1592 @@
+{
+  "dataset": "CN-EPFL (OpenNeuro ds002158)",
+  "variant": "clean",
+  "subjects": [
+    "sub-02",
+    "sub-04",
+    "sub-07",
+    "sub-08",
+    "sub-09",
+    "sub-10",
+    "sub-11",
+    "sub-12",
+    "sub-13",
+    "sub-14",
+    "sub-15",
+    "sub-16",
+    "sub-17",
+    "sub-18",
+    "sub-19",
+    "sub-20",
+    "sub-21",
+    "sub-22",
+    "sub-24",
+    "sub-26"
+  ],
+  "total_pairs": 39909,
+  "eeg_window_shape": [
+    64,
+    249
+  ],
+  "eeg_input_shape": [
+    20,
+    64,
+    249
+  ],
+  "fmri_shape": [
+    30,
+    64,
+    64
+  ],
+  "dtype": "float32",
+  "eeg_global_min": -6.680936336517334,
+  "eeg_global_max": 7.936891555786133,
+  "channel_names": [
+    "Fp1",
+    "Fp2",
+    "F3",
+    "F4",
+    "C3",
+    "C4",
+    "P3",
+    "P4",
+    "O1",
+    "O2",
+    "F7",
+    "F8",
+    "T7",
+    "T8",
+    "P7",
+    "P8",
+    "Fz",
+    "Cz",
+    "Pz",
+    "Oz",
+    "FC1",
+    "FC2",
+    "CP1",
+    "CP2",
+    "FC5",
+    "FC6",
+    "CP5",
+    "CP6",
+    "TP9",
+    "TP10",
+    "POz",
+    "ECG",
+    "F1",
+    "F2",
+    "C1",
+    "C2",
+    "P1",
+    "P2",
+    "AF3",
+    "AF4",
+    "FC3",
+    "FC4",
+    "CP3",
+    "CP4",
+    "PO3",
+    "PO4",
+    "F5",
+    "F6",
+    "C5",
+    "C6",
+    "P5",
+    "P6",
+    "AF7",
+    "AF8",
+    "FT7",
+    "FT8",
+    "TP7",
+    "TP8",
+    "PO7",
+    "PO8",
+    "FT9",
+    "FT10",
+    "Fpz",
+    "CPz"
+  ],
+  "paper_split": {
+    "test": [
+      "sub-21",
+      "sub-22",
+      "sub-24",
+      "sub-26"
+    ],
+    "note": "the paper uses 16 train / 4 test people but does not say which 4; these are the last 4"
+  },
+  "settings": {
+    "TR_seconds": 1.28,
+    "bold_shift": 6,
+    "interval_eeg": 20,
+    "fft_bins_kept": 249,
+    "fft_bin_hz": 0.78125,
+    "fft_window_samples": 1600,
+    "eeg_sampling_hz": 1250,
+    "eeg_alignment": "one window per fMRI volume, starting at its R128 marker",
+    "eeg_cleaning": "gradient AAS (21 volumes), 0.5 Hz high-pass, pulse AAS (21 beats, beats from EEG PCA)",
+    "fmri_downsampling": "DCT truncation 108x108x64 -> 64x64x30 (repo behaviour)",
+    "eeg_standardisation": "z-score across channels",
+    "fmri_standardisation": "min-max per volume to 0-1",
+    "pairing": "eeg[t-20:t] -> fmri[t], never across runs"
+  },
+  "per_subject": {
+    "sub-02": {
+      "runs": [
+        {
+          "fmri_file": "sub-02_ses-001_task-main_run-001_bold.nii.gz",
+          "eeg_file": "sub-02_ses-001_task-main_run-001_eeg.vhdr",
+          "n_volumes_kept": 369,
+          "n_pairs": 349,
+          "bpm": 65.8,
+          "irregular_fraction": 0.025,
+          "component": 0,
+          "bcg_removed": true,
+          "locked_uV_before": 14.6,
+          "locked_uV_after": 2.57
+        },
+        {
+          "fmri_file": "sub-02_ses-001_task-main_run-002_bold.nii.gz",
+          "eeg_file": "sub-02_ses-001_task-main_run-002_eeg.vhdr",
+          "n_volumes_kept": 369,
+          "n_pairs": 349,
+          "bpm": 60.7,
+          "irregular_fraction": 0.008,
+          "component": 2,
+          "bcg_removed": true,
+          "locked_uV_before": 14.82,
+          "locked_uV_after": 2.3
+        },
+        {
+          "fmri_file": "sub-02_ses-001_task-main_run-003_bold.nii.gz",
+          "eeg_file": "sub-02_ses-001_task-main_run-003_eeg.vhdr",
+          "n_volumes_kept": 369,
+          "n_pairs": 349,
+          "bpm": 60.5,
+          "irregular_fraction": 0.029,
+          "component": 0,
+          "bcg_removed": true,
+          "locked_uV_before": 14.3,
+          "locked_uV_after": 2.09
+        },
+        {
+          "fmri_file": "sub-02_ses-001_task-main_run-004_bold.nii.gz",
+          "eeg_file": "sub-02_ses-001_task-main_run-004_eeg.vhdr",
+          "n_volumes_kept": 369,
+          "n_pairs": 349,
+          "bpm": 61.5,
+          "irregular_fraction": 0.037,
+          "component": 3,
+          "bcg_removed": true,
+          "locked_uV_before": 14.17,
+          "locked_uV_after": 1.65
+        },
+        {
+          "fmri_file": "sub-02_ses-001_task-main_run-005_bold.nii.gz",
+          "eeg_file": "sub-02_ses-001_task-main_run-005_eeg.vhdr",
+          "n_volumes_kept": 369,
+          "n_pairs": 349,
+          "bpm": 61.0,
+          "irregular_fraction": 0.022,
+          "component": 2,
+          "bcg_removed": true,
+          "locked_uV_before": 13.9,
+          "locked_uV_after": 1.91
+        },
+        {
+          "fmri_file": "sub-02_ses-001_task-main_run-006_bold.nii.gz",
+          "eeg_file": "sub-02_ses-001_task-main_run-006_eeg.vhdr",
+          "n_volumes_kept": 369,
+          "n_pairs": 349,
+          "bpm": 64.1,
+          "irregular_fraction": 0.035,
+          "component": 3,
+          "bcg_removed": true,
+          "locked_uV_before": 13.72,
+          "locked_uV_after": 1.81
+        }
+      ],
+      "pairs": 2094,
+      "volumes": 2214
+    },
+    "sub-04": {
+      "runs": [
+        {
+          "fmri_file": "sub-04_ses-001_task-main_run-001_bold.nii.gz",
+          "eeg_file": "sub-04_ses-001_task-main_run-001_eeg.vhdr",
+          "n_volumes_kept": 367,
+          "n_pairs": 347,
+          "bpm": 61.0,
+          "irregular_fraction": 0.014,
+          "component": 1,
+          "bcg_removed": true,
+          "locked_uV_before": 15.72,
+          "locked_uV_after": 1.88
+        },
+        {
+          "fmri_file": "sub-04_ses-001_task-main_run-002_bold.nii.gz",
+          "eeg_file": "sub-04_ses-001_task-main_run-002_eeg.vhdr",
+          "n_volumes_kept": 367,
+          "n_pairs": 347,
+          "bpm": 61.9,
+          "irregular_fraction": 0.031,
+          "component": 0,
+          "bcg_removed": true,
+          "locked_uV_before": 11.95,
+          "locked_uV_after": 1.45
+        },
+        {
+          "fmri_file": "sub-04_ses-001_task-main_run-003_bold.nii.gz",
+          "eeg_file": "sub-04_ses-001_task-main_run-003_eeg.vhdr",
+          "n_volumes_kept": 365,
+          "n_pairs": 345,
+          "bpm": 61.7,
+          "irregular_fraction": 0.019,
+          "component": 0,
+          "bcg_removed": true,
+          "locked_uV_before": 12.24,
+          "locked_uV_after": 1.82
+        },
+        {
+          "fmri_file": "sub-04_ses-001_task-main_run-004_bold.nii.gz",
+          "eeg_file": "sub-04_ses-001_task-main_run-004_eeg.vhdr",
+          "n_volumes_kept": 365,
+          "n_pairs": 345,
+          "bpm": 61.2,
+          "irregular_fraction": 0.014,
+          "component": 1,
+          "bcg_removed": true,
+          "locked_uV_before": 15.49,
+          "locked_uV_after": 1.75
+        },
+        {
+          "fmri_file": "sub-04_ses-001_task-main_run-005_bold.nii.gz",
+          "eeg_file": "sub-04_ses-001_task-main_run-005_eeg.vhdr",
+          "n_volumes_kept": 365,
+          "n_pairs": 345,
+          "bpm": 61.2,
+          "irregular_fraction": 0.002,
+          "component": 0,
+          "bcg_removed": true,
+          "locked_uV_before": 12.18,
+          "locked_uV_after": 1.97
+        },
+        {
+          "fmri_file": "sub-04_ses-001_task-main_run-006_bold.nii.gz",
+          "eeg_file": "sub-04_ses-001_task-main_run-006_eeg.vhdr",
+          "n_volumes_kept": 365,
+          "n_pairs": 345,
+          "bpm": 61.0,
+          "irregular_fraction": 0.004,
+          "component": 1,
+          "bcg_removed": true,
+          "locked_uV_before": 15.2,
+          "locked_uV_after": 1.81
+        }
+      ],
+      "pairs": 2074,
+      "volumes": 2194
+    },
+    "sub-07": {
+      "runs": [
+        {
+          "fmri_file": "sub-07_ses-001_task-main_run-001_bold.nii.gz",
+          "eeg_file": "sub-07_ses-001_task-main_run-001_eeg.vhdr",
+          "n_volumes_kept": 367,
+          "n_pairs": 347,
+          "bpm": 64.1,
+          "irregular_fraction": 0.045,
+          "component": 0,
+          "bcg_removed": true,
+          "locked_uV_before": 10.53,
+          "locked_uV_after": 2.23
+        },
+        {
+          "fmri_file": "sub-07_ses-001_task-main_run-002_bold.nii.gz",
+          "eeg_file": "sub-07_ses-001_task-main_run-002_eeg.vhdr",
+          "n_volumes_kept": 367,
+          "n_pairs": 347,
+          "bpm": 63.8,
+          "irregular_fraction": 0.048,
+          "component": 3,
+          "bcg_removed": true,
+          "locked_uV_before": 10.79,
+          "locked_uV_after": 2.1
+        },
+        {
+          "fmri_file": "sub-07_ses-001_task-main_run-003_bold.nii.gz",
+          "eeg_file": "sub-07_ses-001_task-main_run-003_eeg.vhdr",
+          "n_volumes_kept": 367,
+          "n_pairs": 347,
+          "bpm": 66.7,
+          "irregular_fraction": 0.028,
+          "component": 0,
+          "bcg_removed": true,
+          "locked_uV_before": 11.73,
+          "locked_uV_after": 2.8
+        },
+        {
+          "fmri_file": "sub-07_ses-001_task-main_run-004_bold.nii.gz",
+          "eeg_file": "sub-07_ses-001_task-main_run-004_eeg.vhdr",
+          "n_volumes_kept": 367,
+          "n_pairs": 347,
+          "bpm": 69.1,
+          "irregular_fraction": 0.098,
+          "component": 0,
+          "bcg_removed": true,
+          "locked_uV_before": 10.34,
+          "locked_uV_after": 1.78
+        }
+      ],
+      "pairs": 1388,
+      "volumes": 1468
+    },
+    "sub-08": {
+      "runs": [
+        {
+          "fmri_file": "sub-08_ses-001_task-main_run-001_bold.nii.gz",
+          "eeg_file": "sub-08_ses-001_task-main_run-001_eeg.vhdr",
+          "n_volumes_kept": 367,
+          "n_pairs": 347,
+          "bpm": 71.4,
+          "irregular_fraction": 0.097,
+          "component": 0,
+          "bcg_removed": true,
+          "locked_uV_before": 11.54,
+          "locked_uV_after": 1.86
+        },
+        {
+          "fmri_file": "sub-08_ses-001_task-main_run-002_bold.nii.gz",
+          "eeg_file": "sub-08_ses-001_task-main_run-002_eeg.vhdr",
+          "n_volumes_kept": 367,
+          "n_pairs": 347,
+          "bpm": 70.8,
+          "irregular_fraction": 0.144,
+          "component": 0,
+          "bcg_removed": true,
+          "locked_uV_before": 12.09,
+          "locked_uV_after": 1.65
+        },
+        {
+          "fmri_file": "sub-08_ses-001_task-main_run-003_bold.nii.gz",
+          "eeg_file": "sub-08_ses-001_task-main_run-003_eeg.vhdr",
+          "n_volumes_kept": 367,
+          "n_pairs": 347,
+          "bpm": 71.1,
+          "irregular_fraction": 0.116,
+          "component": 3,
+          "bcg_removed": true,
+          "locked_uV_before": 10.05,
+          "locked_uV_after": 1.08
+        },
+        {
+          "fmri_file": "sub-08_ses-001_task-main_run-004_bold.nii.gz",
+          "eeg_file": "sub-08_ses-001_task-main_run-004_eeg.vhdr",
+          "n_volumes_kept": 367,
+          "n_pairs": 347,
+          "bpm": 72.1,
+          "irregular_fraction": 0.117,
+          "component": 3,
+          "bcg_removed": true,
+          "locked_uV_before": 10.54,
+          "locked_uV_after": 1.16
+        },
+        {
+          "fmri_file": "sub-08_ses-001_task-main_run-005_bold.nii.gz",
+          "eeg_file": "sub-08_ses-001_task-main_run-005_eeg.vhdr",
+          "n_volumes_kept": 367,
+          "n_pairs": 347,
+          "bpm": 73.5,
+          "irregular_fraction": 0.165,
+          "component": 3,
+          "bcg_removed": true,
+          "locked_uV_before": 9.88,
+          "locked_uV_after": 1.06
+        },
+        {
+          "fmri_file": "sub-08_ses-001_task-main_run-006_bold.nii.gz",
+          "eeg_file": "sub-08_ses-001_task-main_run-006_eeg.vhdr",
+          "n_volumes_kept": 367,
+          "n_pairs": 347,
+          "bpm": 77.3,
+          "irregular_fraction": 0.145,
+          "component": 1,
+          "bcg_removed": true,
+          "locked_uV_before": 10.01,
+          "locked_uV_after": 1.05
+        }
+      ],
+      "pairs": 2082,
+      "volumes": 2202
+    },
+    "sub-09": {
+      "runs": [
+        {
+          "fmri_file": "sub-09_ses-001_task-main_run-001_bold.nii.gz",
+          "eeg_file": "sub-09_ses-001_task-main_run-001_eeg.vhdr",
+          "n_volumes_kept": 367,
+          "n_pairs": 347,
+          "bpm": 67.3,
+          "irregular_fraction": 0.03,
+          "component": 0,
+          "bcg_removed": true,
+          "locked_uV_before": 19.88,
+          "locked_uV_after": 2.17
+        },
+        {
+          "fmri_file": "sub-09_ses-001_task-main_run-002_bold.nii.gz",
+          "eeg_file": "sub-09_ses-001_task-main_run-002_eeg.vhdr",
+          "n_volumes_kept": 367,
+          "n_pairs": 347,
+          "bpm": 64.9,
+          "irregular_fraction": 0.012,
+          "component": 0,
+          "bcg_removed": true,
+          "locked_uV_before": 19.8,
+          "locked_uV_after": 2.17
+        },
+        {
+          "fmri_file": "sub-09_ses-001_task-main_run-003_bold.nii.gz",
+          "eeg_file": "sub-09_ses-001_task-main_run-003_eeg.vhdr",
+          "n_volumes_kept": 367,
+          "n_pairs": 347,
+          "bpm": 117.2,
+          "irregular_fraction": 0.207,
+          "component": 2,
+          "bcg_removed": true,
+          "locked_uV_before": 11.55,
+          "locked_uV_after": 2.02
+        },
+        {
+          "fmri_file": "sub-09_ses-001_task-main_run-004_bold.nii.gz",
+          "eeg_file": "sub-09_ses-001_task-main_run-004_eeg.vhdr",
+          "n_volumes_kept": 367,
+          "n_pairs": 347,
+          "bpm": 122.0,
+          "irregular_fraction": 0.137,
+          "component": 3,
+          "bcg_removed": true,
+          "locked_uV_before": 8.97,
+          "locked_uV_after": 1.49
+        },
+        {
+          "fmri_file": "sub-09_ses-001_task-main_run-005_bold.nii.gz",
+          "eeg_file": "sub-09_ses-001_task-main_run-005_eeg.vhdr",
+          "n_volumes_kept": 367,
+          "n_pairs": 347,
+          "bpm": 123.0,
+          "irregular_fraction": 0.17,
+          "component": 3,
+          "bcg_removed": true,
+          "locked_uV_before": 10.01,
+          "locked_uV_after": 1.52
+        },
+        {
+          "fmri_file": "sub-09_ses-001_task-main_run-006_bold.nii.gz",
+          "eeg_file": "sub-09_ses-001_task-main_run-006_eeg.vhdr",
+          "n_volumes_kept": 367,
+          "n_pairs": 347,
+          "bpm": 63.0,
+          "irregular_fraction": 0.012,
+          "component": 0,
+          "bcg_removed": true,
+          "locked_uV_before": 15.85,
+          "locked_uV_after": 1.34
+        }
+      ],
+      "pairs": 2082,
+      "volumes": 2202
+    },
+    "sub-10": {
+      "runs": [
+        {
+          "fmri_file": "sub-10_ses-001_task-main_run-001_bold.nii.gz",
+          "eeg_file": "sub-10_ses-001_task-main_run-001_eeg.vhdr",
+          "n_volumes_kept": 367,
+          "n_pairs": 347,
+          "bpm": 78.1,
+          "irregular_fraction": 0.024,
+          "component": 3,
+          "bcg_removed": true,
+          "locked_uV_before": 17.99,
+          "locked_uV_after": 4.51
+        },
+        {
+          "fmri_file": "sub-10_ses-001_task-main_run-002_bold.nii.gz",
+          "eeg_file": "sub-10_ses-001_task-main_run-002_eeg.vhdr",
+          "n_volumes_kept": 367,
+          "n_pairs": 347,
+          "bpm": 77.3,
+          "irregular_fraction": 0.106,
+          "component": 0,
+          "bcg_removed": true,
+          "locked_uV_before": 16.43,
+          "locked_uV_after": 3.05
+        },
+        {
+          "fmri_file": "sub-10_ses-001_task-main_run-003_bold.nii.gz",
+          "eeg_file": "sub-10_ses-001_task-main_run-003_eeg.vhdr",
+          "n_volumes_kept": 367,
+          "n_pairs": 347,
+          "bpm": 77.7,
+          "irregular_fraction": 0.021,
+          "component": 3,
+          "bcg_removed": true,
+          "locked_uV_before": 16.97,
+          "locked_uV_after": 3.69
+        },
+        {
+          "fmri_file": "sub-10_ses-001_task-main_run-004_bold.nii.gz",
+          "eeg_file": "sub-10_ses-001_task-main_run-004_eeg.vhdr",
+          "n_volumes_kept": 367,
+          "n_pairs": 347,
+          "bpm": 77.3,
+          "irregular_fraction": 0.008,
+          "component": 3,
+          "bcg_removed": true,
+          "locked_uV_before": 16.96,
+          "locked_uV_after": 3.59
+        },
+        {
+          "fmri_file": "sub-10_ses-001_task-main_run-005_bold.nii.gz",
+          "eeg_file": "sub-10_ses-001_task-main_run-005_eeg.vhdr",
+          "n_volumes_kept": 367,
+          "n_pairs": 347,
+          "bpm": 76.5,
+          "irregular_fraction": 0.097,
+          "component": 0,
+          "bcg_removed": true,
+          "locked_uV_before": 15.0,
+          "locked_uV_after": 3.22
+        },
+        {
+          "fmri_file": "sub-10_ses-001_task-main_run-006_bold.nii.gz",
+          "eeg_file": "sub-10_ses-001_task-main_run-006_eeg.vhdr",
+          "n_volumes_kept": 367,
+          "n_pairs": 347,
+          "bpm": 77.7,
+          "irregular_fraction": 0.011,
+          "component": 3,
+          "bcg_removed": true,
+          "locked_uV_before": 13.76,
+          "locked_uV_after": 3.08
+        }
+      ],
+      "pairs": 2082,
+      "volumes": 2202
+    },
+    "sub-11": {
+      "runs": [
+        {
+          "fmri_file": "sub-11_ses-001_task-main_run-001_bold.nii.gz",
+          "eeg_file": "sub-11_ses-001_task-main_run-001_eeg.vhdr",
+          "n_volumes_kept": 367,
+          "n_pairs": 347,
+          "bpm": 55.4,
+          "irregular_fraction": 0.059,
+          "component": 0,
+          "bcg_removed": true,
+          "locked_uV_before": 16.74,
+          "locked_uV_after": 1.46
+        },
+        {
+          "fmri_file": "sub-11_ses-001_task-main_run-002_bold.nii.gz",
+          "eeg_file": "sub-11_ses-001_task-main_run-002_eeg.vhdr",
+          "n_volumes_kept": 367,
+          "n_pairs": 347,
+          "bpm": 57.0,
+          "irregular_fraction": 0.042,
+          "component": 0,
+          "bcg_removed": true,
+          "locked_uV_before": 17.7,
+          "locked_uV_after": 1.55
+        },
+        {
+          "fmri_file": "sub-11_ses-001_task-main_run-003_bold.nii.gz",
+          "eeg_file": "sub-11_ses-001_task-main_run-003_eeg.vhdr",
+          "n_volumes_kept": 367,
+          "n_pairs": 347,
+          "bpm": 57.5,
+          "irregular_fraction": 0.051,
+          "component": 0,
+          "bcg_removed": true,
+          "locked_uV_before": 16.2,
+          "locked_uV_after": 1.43
+        },
+        {
+          "fmri_file": "sub-11_ses-001_task-main_run-004_bold.nii.gz",
+          "eeg_file": "sub-11_ses-001_task-main_run-004_eeg.vhdr",
+          "n_volumes_kept": 367,
+          "n_pairs": 347,
+          "bpm": 55.0,
+          "irregular_fraction": 0.07,
+          "component": 0,
+          "bcg_removed": true,
+          "locked_uV_before": 16.24,
+          "locked_uV_after": 1.39
+        },
+        {
+          "fmri_file": "sub-11_ses-001_task-main_run-005_bold.nii.gz",
+          "eeg_file": "sub-11_ses-001_task-main_run-005_eeg.vhdr",
+          "n_volumes_kept": 367,
+          "n_pairs": 347,
+          "bpm": 56.6,
+          "irregular_fraction": 0.086,
+          "component": 0,
+          "bcg_removed": true,
+          "locked_uV_before": 14.67,
+          "locked_uV_after": 1.32
+        },
+        {
+          "fmri_file": "sub-11_ses-001_task-main_run-006_bold.nii.gz",
+          "eeg_file": "sub-11_ses-001_task-main_run-006_eeg.vhdr",
+          "n_volumes_kept": 367,
+          "n_pairs": 347,
+          "bpm": 58.4,
+          "irregular_fraction": 0.095,
+          "component": 0,
+          "bcg_removed": true,
+          "locked_uV_before": 15.31,
+          "locked_uV_after": 1.61
+        }
+      ],
+      "pairs": 2082,
+      "volumes": 2202
+    },
+    "sub-12": {
+      "runs": [
+        {
+          "fmri_file": "sub-12_ses-001_task-main_run-001_bold.nii.gz",
+          "eeg_file": "sub-12_ses-001_task-main_run-001_eeg.vhdr",
+          "n_volumes_kept": 367,
+          "n_pairs": 347,
+          "bpm": 59.9,
+          "irregular_fraction": 0.08,
+          "component": 1,
+          "bcg_removed": true,
+          "locked_uV_before": 11.07,
+          "locked_uV_after": 1.37
+        },
+        {
+          "fmri_file": "sub-12_ses-001_task-main_run-002_bold.nii.gz",
+          "eeg_file": "sub-12_ses-001_task-main_run-002_eeg.vhdr",
+          "n_volumes_kept": 367,
+          "n_pairs": 347,
+          "bpm": 60.2,
+          "irregular_fraction": 0.216,
+          "component": 3,
+          "bcg_removed": true,
+          "locked_uV_before": 11.01,
+          "locked_uV_after": 1.12
+        },
+        {
+          "fmri_file": "sub-12_ses-001_task-main_run-003_bold.nii.gz",
+          "eeg_file": "sub-12_ses-001_task-main_run-003_eeg.vhdr",
+          "n_volumes_kept": 367,
+          "n_pairs": 347,
+          "bpm": 63.2,
+          "irregular_fraction": 0.171,
+          "component": 3,
+          "bcg_removed": true,
+          "locked_uV_before": 11.35,
+          "locked_uV_after": 0.99
+        },
+        {
+          "fmri_file": "sub-12_ses-001_task-main_run-004_bold.nii.gz",
+          "eeg_file": "sub-12_ses-001_task-main_run-004_eeg.vhdr",
+          "n_volumes_kept": 367,
+          "n_pairs": 347,
+          "bpm": 62.6,
+          "irregular_fraction": 0.119,
+          "component": 1,
+          "bcg_removed": true,
+          "locked_uV_before": 11.09,
+          "locked_uV_after": 1.16
+        },
+        {
+          "fmri_file": "sub-12_ses-001_task-main_run-005_bold.nii.gz",
+          "eeg_file": "sub-12_ses-001_task-main_run-00_eeg.vhdr",
+          "n_volumes_kept": 367,
+          "n_pairs": 347,
+          "bpm": 65.8,
+          "irregular_fraction": 0.153,
+          "component": 3,
+          "bcg_removed": true,
+          "locked_uV_before": 11.07,
+          "locked_uV_after": 0.97
+        },
+        {
+          "fmri_file": "sub-12_ses-001_task-main_run-006_bold.nii.gz",
+          "eeg_file": "sub-12_ses-001_task-main_run-005_eeg.vhdr",
+          "n_volumes_kept": 367,
+          "n_pairs": 347,
+          "bpm": 68.2,
+          "irregular_fraction": 0.165,
+          "component": 3,
+          "bcg_removed": true,
+          "locked_uV_before": 10.89,
+          "locked_uV_after": 0.92
+        }
+      ],
+      "pairs": 2082,
+      "volumes": 2202
+    },
+    "sub-13": {
+      "runs": [
+        {
+          "fmri_file": "sub-13_ses-001_task-main_run-001_bold.nii.gz",
+          "eeg_file": "sub-13_ses-001_task-main_run-001_eeg.vhdr",
+          "n_volumes_kept": 367,
+          "n_pairs": 347,
+          "bpm": 115.4,
+          "irregular_fraction": 0.354,
+          "component": 0,
+          "bcg_removed": false
+        },
+        {
+          "fmri_file": "sub-13_ses-001_task-main_run-002_bold.nii.gz",
+          "eeg_file": "sub-13_ses-001_task-main_run-002_eeg.vhdr",
+          "n_volumes_kept": 367,
+          "n_pairs": 347,
+          "bpm": 119.0,
+          "irregular_fraction": 0.314,
+          "component": 3,
+          "bcg_removed": false
+        },
+        {
+          "fmri_file": "sub-13_ses-001_task-main_run-003_bold.nii.gz",
+          "eeg_file": "sub-13_ses-001_task-main_run-003_eeg.vhdr",
+          "n_volumes_kept": 367,
+          "n_pairs": 347,
+          "bpm": 113.6,
+          "irregular_fraction": 0.338,
+          "component": 0,
+          "bcg_removed": false
+        },
+        {
+          "fmri_file": "sub-13_ses-001_task-main_run-004_bold.nii.gz",
+          "eeg_file": "sub-13_ses-001_task-main_run-004_eeg.vhdr",
+          "n_volumes_kept": 367,
+          "n_pairs": 347,
+          "bpm": 150.0,
+          "irregular_fraction": 0.286,
+          "component": 3,
+          "bcg_removed": true,
+          "locked_uV_before": 11.3,
+          "locked_uV_after": 3.48
+        },
+        {
+          "fmri_file": "sub-13_ses-001_task-main_run-005_bold.nii.gz",
+          "eeg_file": "sub-13_ses-001_task-main_run-005_eeg.vhdr",
+          "n_volumes_kept": 367,
+          "n_pairs": 347,
+          "bpm": 116.3,
+          "irregular_fraction": 0.332,
+          "component": 3,
+          "bcg_removed": false
+        },
+        {
+          "fmri_file": "sub-13_ses-001_task-main_run-006_bold.nii.gz",
+          "eeg_file": "sub-13_ses-001_task-main_run-006_eeg.vhdr",
+          "n_volumes_kept": 367,
+          "n_pairs": 347,
+          "bpm": 118.1,
+          "irregular_fraction": 0.283,
+          "component": 3,
+          "bcg_removed": true,
+          "locked_uV_before": 11.12,
+          "locked_uV_after": 1.74
+        }
+      ],
+      "pairs": 2082,
+      "volumes": 2202
+    },
+    "sub-14": {
+      "runs": [
+        {
+          "fmri_file": "sub-14_ses-001_task-main_run-001_bold.nii.gz",
+          "eeg_file": "sub-14_ses-001_task-main_run-001_eeg.vhdr",
+          "n_volumes_kept": 367,
+          "n_pairs": 347,
+          "bpm": 77.3,
+          "irregular_fraction": 0.016,
+          "component": 0,
+          "bcg_removed": true,
+          "locked_uV_before": 17.24,
+          "locked_uV_after": 2.15
+        },
+        {
+          "fmri_file": "sub-14_ses-001_task-main_run-002_bold.nii.gz",
+          "eeg_file": "sub-14_ses-001_task-main_run-002_eeg.vhdr",
+          "n_volumes_kept": 367,
+          "n_pairs": 347,
+          "bpm": 72.1,
+          "irregular_fraction": 0.014,
+          "component": 0,
+          "bcg_removed": true,
+          "locked_uV_before": 17.97,
+          "locked_uV_after": 2.14
+        },
+        {
+          "fmri_file": "sub-14_ses-001_task-main_run-003_bold.nii.gz",
+          "eeg_file": "sub-14_ses-001_task-main_run-003_eeg.vhdr",
+          "n_volumes_kept": 367,
+          "n_pairs": 347,
+          "bpm": 66.4,
+          "irregular_fraction": 0.013,
+          "component": 0,
+          "bcg_removed": true,
+          "locked_uV_before": 17.85,
+          "locked_uV_after": 2.22
+        },
+        {
+          "fmri_file": "sub-14_ses-001_task-main_run-004_bold.nii.gz",
+          "eeg_file": "sub-14_ses-001_task-main_run-004_eeg.vhdr",
+          "n_volumes_kept": 367,
+          "n_pairs": 347,
+          "bpm": 67.9,
+          "irregular_fraction": 0.017,
+          "component": 0,
+          "bcg_removed": true,
+          "locked_uV_before": 17.75,
+          "locked_uV_after": 2.2
+        }
+      ],
+      "pairs": 1388,
+      "volumes": 1468
+    },
+    "sub-15": {
+      "runs": [
+        {
+          "fmri_file": "sub-15_ses-001_task-main_run-001_bold.nii.gz",
+          "eeg_file": "sub-15_ses-001_task-main_run-001_eeg.vhdr",
+          "n_volumes_kept": 367,
+          "n_pairs": 347,
+          "bpm": 135.1,
+          "irregular_fraction": 0.421,
+          "component": 2,
+          "bcg_removed": false
+        },
+        {
+          "fmri_file": "sub-15_ses-001_task-main_run-002_bold.nii.gz",
+          "eeg_file": "sub-15_ses-001_task-main_run-002_eeg.vhdr",
+          "n_volumes_kept": 367,
+          "n_pairs": 347,
+          "bpm": 129.3,
+          "irregular_fraction": 0.344,
+          "component": 3,
+          "bcg_removed": false
+        },
+        {
+          "fmri_file": "sub-15_ses-001_task-main_run-003_bold.nii.gz",
+          "eeg_file": "sub-15_ses-001_task-main_run-003_eeg.vhdr",
+          "n_volumes_kept": 367,
+          "n_pairs": 347,
+          "bpm": 127.1,
+          "irregular_fraction": 0.384,
+          "component": 3,
+          "bcg_removed": false
+        },
+        {
+          "fmri_file": "sub-15_ses-001_task-main_run-004_bold.nii.gz",
+          "eeg_file": "sub-15_ses-001_task-main_run-004_eeg.vhdr",
+          "n_volumes_kept": 367,
+          "n_pairs": 347,
+          "bpm": 120.0,
+          "irregular_fraction": 0.393,
+          "component": 3,
+          "bcg_removed": false
+        },
+        {
+          "fmri_file": "sub-15_ses-001_task-main_run-005_bold.nii.gz",
+          "eeg_file": "sub-15_ses-001_task-main_run-005_eeg.vhdr",
+          "n_volumes_kept": 367,
+          "n_pairs": 347,
+          "bpm": 123.0,
+          "irregular_fraction": 0.392,
+          "component": 3,
+          "bcg_removed": false
+        },
+        {
+          "fmri_file": "sub-15_ses-001_task-main_run-006_bold.nii.gz",
+          "eeg_file": "sub-15_ses-001_task-main_run-006_eeg.vhdr",
+          "n_volumes_kept": 367,
+          "n_pairs": 347,
+          "bpm": 127.1,
+          "irregular_fraction": 0.405,
+          "component": 2,
+          "bcg_removed": false
+        }
+      ],
+      "pairs": 2082,
+      "volumes": 2202
+    },
+    "sub-16": {
+      "runs": [
+        {
+          "fmri_file": "sub-16_ses-001_task-main_run-001_bold.nii.gz",
+          "eeg_file": "sub-16_ses-001_task-main_run-001_eeg.vhdr",
+          "n_volumes_kept": 367,
+          "n_pairs": 347,
+          "bpm": 54.0,
+          "irregular_fraction": 0.016,
+          "component": 0,
+          "bcg_removed": true,
+          "locked_uV_before": 21.99,
+          "locked_uV_after": 3.44
+        },
+        {
+          "fmri_file": "sub-16_ses-001_task-main_run-002_bold.nii.gz",
+          "eeg_file": "sub-16_ses-001_task-main_run-002_eeg.vhdr",
+          "n_volumes_kept": 367,
+          "n_pairs": 347,
+          "bpm": 54.0,
+          "irregular_fraction": 0.028,
+          "component": 0,
+          "bcg_removed": true,
+          "locked_uV_before": 20.04,
+          "locked_uV_after": 2.45
+        },
+        {
+          "fmri_file": "sub-16_ses-001_task-main_run-003_bold.nii.gz",
+          "eeg_file": "sub-16_ses-001_task-main_run-003_eeg.vhdr",
+          "n_volumes_kept": 367,
+          "n_pairs": 347,
+          "bpm": 55.8,
+          "irregular_fraction": 0.047,
+          "component": 0,
+          "bcg_removed": true,
+          "locked_uV_before": 20.78,
+          "locked_uV_after": 2.43
+        },
+        {
+          "fmri_file": "sub-16_ses-001_task-main_run-004_bold.nii.gz",
+          "eeg_file": "sub-16_ses-001_task-main_run-004_eeg.vhdr",
+          "n_volumes_kept": 367,
+          "n_pairs": 347,
+          "bpm": 111.1,
+          "irregular_fraction": 0.265,
+          "component": 3,
+          "bcg_removed": true,
+          "locked_uV_before": 10.48,
+          "locked_uV_after": 1.19
+        },
+        {
+          "fmri_file": "sub-16_ses-001_task-main_run-005_bold.nii.gz",
+          "eeg_file": "sub-16_ses-001_task-main_run-005_eeg.vhdr",
+          "n_volumes_kept": 367,
+          "n_pairs": 347,
+          "bpm": 116.3,
+          "irregular_fraction": 0.357,
+          "component": 3,
+          "bcg_removed": false
+        },
+        {
+          "fmri_file": "sub-16_ses-001_task-main_run-006_bold.nii.gz",
+          "eeg_file": "sub-16_ses-001_task-main_run-006_eeg.vhdr",
+          "n_volumes_kept": 367,
+          "n_pairs": 347,
+          "bpm": 55.8,
+          "irregular_fraction": 0.054,
+          "component": 0,
+          "bcg_removed": true,
+          "locked_uV_before": 20.25,
+          "locked_uV_after": 1.92
+        }
+      ],
+      "pairs": 2082,
+      "volumes": 2202
+    },
+    "sub-17": {
+      "runs": [
+        {
+          "fmri_file": "sub-17_ses-001_task-main_run-001_bold.nii.gz",
+          "eeg_file": "sub-17_ses-001_task-main_run-001_eeg.vhdr",
+          "n_volumes_kept": 367,
+          "n_pairs": 347,
+          "bpm": 110.3,
+          "irregular_fraction": 0.357,
+          "component": 0,
+          "bcg_removed": false
+        },
+        {
+          "fmri_file": "sub-17_ses-001_task-main_run-002_bold.nii.gz",
+          "eeg_file": "sub-17_ses-001_task-main_run-002_eeg.vhdr",
+          "n_volumes_kept": 367,
+          "n_pairs": 347,
+          "bpm": 140.2,
+          "irregular_fraction": 0.391,
+          "component": 0,
+          "bcg_removed": false
+        },
+        {
+          "fmri_file": "sub-17_ses-001_task-main_run-003_bold.nii.gz",
+          "eeg_file": "sub-17_ses-001_task-main_run-003_eeg.vhdr",
+          "n_volumes_kept": 367,
+          "n_pairs": 347,
+          "bpm": 140.2,
+          "irregular_fraction": 0.41,
+          "component": 0,
+          "bcg_removed": false
+        },
+        {
+          "fmri_file": "sub-17_ses-001_task-main_run-004_bold.nii.gz",
+          "eeg_file": "sub-17_ses-001_task-main_run-004_eeg.vhdr",
+          "n_volumes_kept": 367,
+          "n_pairs": 347,
+          "bpm": 138.9,
+          "irregular_fraction": 0.417,
+          "component": 0,
+          "bcg_removed": false
+        },
+        {
+          "fmri_file": "sub-17_ses-001_task-main_run-005_bold.nii.gz",
+          "eeg_file": "sub-17_ses-001_task-main_run-005_eeg.vhdr",
+          "n_volumes_kept": 367,
+          "n_pairs": 347,
+          "bpm": 137.0,
+          "irregular_fraction": 0.399,
+          "component": 0,
+          "bcg_removed": false
+        },
+        {
+          "fmri_file": "sub-17_ses-001_task-main_run-006_bold.nii.gz",
+          "eeg_file": "sub-17_ses-001_task-main_run-006_eeg.vhdr",
+          "n_volumes_kept": 367,
+          "n_pairs": 347,
+          "bpm": 119.0,
+          "irregular_fraction": 0.382,
+          "component": 3,
+          "bcg_removed": false
+        }
+      ],
+      "pairs": 2082,
+      "volumes": 2202
+    },
+    "sub-18": {
+      "runs": [
+        {
+          "fmri_file": "sub-18_ses-001_task-main_run-001_bold.nii.gz",
+          "eeg_file": "sub-18_ses-001_task-main_run-001_eeg.vhdr",
+          "n_volumes_kept": 367,
+          "n_pairs": 347,
+          "bpm": 63.6,
+          "irregular_fraction": 0.053,
+          "component": 0,
+          "bcg_removed": true,
+          "locked_uV_before": 13.95,
+          "locked_uV_after": 2.52
+        },
+        {
+          "fmri_file": "sub-18_ses-001_task-main_run-002_bold.nii.gz",
+          "eeg_file": "sub-18_ses-001_task-main_run-002_eeg.vhdr",
+          "n_volumes_kept": 367,
+          "n_pairs": 347,
+          "bpm": 62.8,
+          "irregular_fraction": 0.024,
+          "component": 0,
+          "bcg_removed": true,
+          "locked_uV_before": 14.91,
+          "locked_uV_after": 3.23
+        },
+        {
+          "fmri_file": "sub-18_ses-001_task-main_run-003_bold.nii.gz",
+          "eeg_file": "sub-18_ses-001_task-main_run-003_eeg.vhdr",
+          "n_volumes_kept": 367,
+          "n_pairs": 347,
+          "bpm": 61.0,
+          "irregular_fraction": 0.077,
+          "component": 0,
+          "bcg_removed": true,
+          "locked_uV_before": 15.08,
+          "locked_uV_after": 2.73
+        },
+        {
+          "fmri_file": "sub-18_ses-001_task-main_run-004_bold.nii.gz",
+          "eeg_file": "sub-18_ses-001_task-main_run-004_eeg.vhdr",
+          "n_volumes_kept": 367,
+          "n_pairs": 347,
+          "bpm": 61.5,
+          "irregular_fraction": 0.055,
+          "component": 0,
+          "bcg_removed": true,
+          "locked_uV_before": 14.31,
+          "locked_uV_after": 2.64
+        },
+        {
+          "fmri_file": "sub-18_ses-001_task-main_run-005_bold.nii.gz",
+          "eeg_file": "sub-18_ses-001_task-main_run-005_eeg.vhdr",
+          "n_volumes_kept": 367,
+          "n_pairs": 347,
+          "bpm": 60.2,
+          "irregular_fraction": 0.046,
+          "component": 0,
+          "bcg_removed": true,
+          "locked_uV_before": 15.43,
+          "locked_uV_after": 2.77
+        },
+        {
+          "fmri_file": "sub-18_ses-001_task-main_run-006_bold.nii.gz",
+          "eeg_file": "sub-18_ses-001_task-main_run-006_eeg.vhdr",
+          "n_volumes_kept": 367,
+          "n_pairs": 347,
+          "bpm": 62.8,
+          "irregular_fraction": 0.018,
+          "component": 0,
+          "bcg_removed": true,
+          "locked_uV_before": 17.15,
+          "locked_uV_after": 3.14
+        }
+      ],
+      "pairs": 2082,
+      "volumes": 2202
+    },
+    "sub-19": {
+      "runs": [
+        {
+          "fmri_file": "sub-19_ses-001_task-main_run-001_bold.nii.gz",
+          "eeg_file": "sub-19_ses-001_task-main_run-002_eeg.vhdr",
+          "n_volumes_kept": 367,
+          "n_pairs": 347,
+          "bpm": 122.0,
+          "irregular_fraction": 0.143,
+          "component": 3,
+          "bcg_removed": true,
+          "locked_uV_before": 8.32,
+          "locked_uV_after": 2.03
+        },
+        {
+          "fmri_file": "sub-19_ses-001_task-main_run-002_bold.nii.gz",
+          "eeg_file": "sub-19_ses-001_task-main_run-003_eeg.vhdr",
+          "n_volumes_kept": 367,
+          "n_pairs": 347,
+          "bpm": 118.1,
+          "irregular_fraction": 0.247,
+          "component": 3,
+          "bcg_removed": true,
+          "locked_uV_before": 7.35,
+          "locked_uV_after": 1.41
+        },
+        {
+          "fmri_file": "sub-19_ses-001_task-main_run-003_bold.nii.gz",
+          "eeg_file": "sub-19_ses-001_task-main_run-004_eeg.vhdr",
+          "n_volumes_kept": 367,
+          "n_pairs": 347,
+          "bpm": 107.9,
+          "irregular_fraction": 0.253,
+          "component": 0,
+          "bcg_removed": true,
+          "locked_uV_before": 7.9,
+          "locked_uV_after": 1.39
+        },
+        {
+          "fmri_file": "sub-19_ses-001_task-main_run-004_bold.nii.gz",
+          "eeg_file": "sub-19_ses-001_task-main_run-005_eeg.vhdr",
+          "n_volumes_kept": 367,
+          "n_pairs": 347,
+          "bpm": 109.5,
+          "irregular_fraction": 0.241,
+          "component": 0,
+          "bcg_removed": true,
+          "locked_uV_before": 7.8,
+          "locked_uV_after": 1.1
+        },
+        {
+          "fmri_file": "sub-19_ses-001_task-main_run-005_bold.nii.gz",
+          "eeg_file": "sub-19_ses-001_task-main_run-006_eeg.vhdr",
+          "n_volumes_kept": 367,
+          "n_pairs": 347,
+          "bpm": 111.9,
+          "irregular_fraction": 0.172,
+          "component": 3,
+          "bcg_removed": true,
+          "locked_uV_before": 7.29,
+          "locked_uV_after": 1.48
+        }
+      ],
+      "pairs": 1735,
+      "volumes": 1835
+    },
+    "sub-20": {
+      "runs": [
+        {
+          "fmri_file": "sub-20_ses-001_task-main_run-001_bold.nii.gz",
+          "eeg_file": "sub-20_ses-001_task-main_run-001_eeg.vhdr",
+          "n_volumes_kept": 367,
+          "n_pairs": 347,
+          "bpm": 103.4,
+          "irregular_fraction": 0.413,
+          "component": 2,
+          "bcg_removed": false
+        },
+        {
+          "fmri_file": "sub-20_ses-001_task-main_run-002_bold.nii.gz",
+          "eeg_file": "sub-20_ses-001_task-main_run-002_eeg.vhdr",
+          "n_volumes_kept": 367,
+          "n_pairs": 347,
+          "bpm": 110.3,
+          "irregular_fraction": 0.494,
+          "component": 1,
+          "bcg_removed": false
+        },
+        {
+          "fmri_file": "sub-20_ses-001_task-main_run-003_bold.nii.gz",
+          "eeg_file": "sub-20_ses-001_task-main_run-003_eeg.vhdr",
+          "n_volumes_kept": 367,
+          "n_pairs": 347,
+          "bpm": 133.9,
+          "irregular_fraction": 0.378,
+          "component": 3,
+          "bcg_removed": false
+        },
+        {
+          "fmri_file": "sub-20_ses-001_task-main_run-004_bold.nii.gz",
+          "eeg_file": "sub-20_ses-001_task-main_run-004_eeg.vhdr",
+          "n_volumes_kept": 367,
+          "n_pairs": 347,
+          "bpm": 111.9,
+          "irregular_fraction": 0.471,
+          "component": 1,
+          "bcg_removed": false
+        },
+        {
+          "fmri_file": "sub-20_ses-001_task-main_run-005_bold.nii.gz",
+          "eeg_file": "sub-20_ses-001_task-main_run-005_eeg.vhdr",
+          "n_volumes_kept": 367,
+          "n_pairs": 347,
+          "bpm": 109.5,
+          "irregular_fraction": 0.252,
+          "component": 2,
+          "bcg_removed": true,
+          "locked_uV_before": 4.49,
+          "locked_uV_after": 0.78
+        },
+        {
+          "fmri_file": "sub-20_ses-001_task-main_run-006_bold.nii.gz",
+          "eeg_file": "sub-20_ses-001_task-main_run-006_eeg.vhdr",
+          "n_volumes_kept": 367,
+          "n_pairs": 347,
+          "bpm": 52.3,
+          "irregular_fraction": 0.21,
+          "component": 1,
+          "bcg_removed": true,
+          "locked_uV_before": 8.94,
+          "locked_uV_after": 0.86
+        }
+      ],
+      "pairs": 2082,
+      "volumes": 2202
+    },
+    "sub-21": {
+      "runs": [
+        {
+          "fmri_file": "sub-21_ses-001_task-main_run-001_bold.nii.gz",
+          "eeg_file": "sub-21_ses-001_task-main_run-001_eeg.vhdr",
+          "n_volumes_kept": 367,
+          "n_pairs": 347,
+          "bpm": 111.9,
+          "irregular_fraction": 0.173,
+          "component": 3,
+          "bcg_removed": true,
+          "locked_uV_before": 6.61,
+          "locked_uV_after": 1.12
+        },
+        {
+          "fmri_file": "sub-21_ses-001_task-main_run-002_bold.nii.gz",
+          "eeg_file": "sub-21_ses-001_task-main_run-002_eeg.vhdr",
+          "n_volumes_kept": 367,
+          "n_pairs": 347,
+          "bpm": 104.2,
+          "irregular_fraction": 0.232,
+          "component": 3,
+          "bcg_removed": true,
+          "locked_uV_before": 8.33,
+          "locked_uV_after": 1.02
+        },
+        {
+          "fmri_file": "sub-21_ses-001_task-main_run-003_bold.nii.gz",
+          "eeg_file": "sub-21_ses-001_task-main_run-003_eeg.vhdr",
+          "n_volumes_kept": 367,
+          "n_pairs": 347,
+          "bpm": 103.4,
+          "irregular_fraction": 0.231,
+          "component": 2,
+          "bcg_removed": true,
+          "locked_uV_before": 6.88,
+          "locked_uV_after": 1.02
+        },
+        {
+          "fmri_file": "sub-21_ses-001_task-main_run-004_bold.nii.gz",
+          "eeg_file": "sub-21_ses-001_task-main_run-004_eeg.vhdr",
+          "n_volumes_kept": 367,
+          "n_pairs": 347,
+          "bpm": 102.7,
+          "irregular_fraction": 0.218,
+          "component": 3,
+          "bcg_removed": true,
+          "locked_uV_before": 6.23,
+          "locked_uV_after": 0.81
+        },
+        {
+          "fmri_file": "sub-21_ses-001_task-main_run-005_bold.nii.gz",
+          "eeg_file": "sub-21_ses-001_task-main_run-005_eeg.vhdr",
+          "n_volumes_kept": 367,
+          "n_pairs": 347,
+          "bpm": 100.7,
+          "irregular_fraction": 0.298,
+          "component": 2,
+          "bcg_removed": true,
+          "locked_uV_before": 6.82,
+          "locked_uV_after": 0.93
+        },
+        {
+          "fmri_file": "sub-21_ses-001_task-main_run-006_bold.nii.gz",
+          "eeg_file": "sub-21_ses-001_task-main_run-006_eeg.vhdr",
+          "n_volumes_kept": 367,
+          "n_pairs": 347,
+          "bpm": 98.7,
+          "irregular_fraction": 0.375,
+          "component": 3,
+          "bcg_removed": false
+        }
+      ],
+      "pairs": 2082,
+      "volumes": 2202
+    },
+    "sub-22": {
+      "runs": [
+        {
+          "fmri_file": "sub-22_ses-001_task-main_run-001_bold.nii.gz",
+          "eeg_file": "sub-22_ses-001_task-main_run-001_eeg.vhdr",
+          "n_volumes_kept": 367,
+          "n_pairs": 347,
+          "bpm": 88.8,
+          "irregular_fraction": 0.006,
+          "component": 1,
+          "bcg_removed": true,
+          "locked_uV_before": 17.14,
+          "locked_uV_after": 3.25
+        },
+        {
+          "fmri_file": "sub-22_ses-001_task-main_run-002_bold.nii.gz",
+          "eeg_file": "sub-22_ses-001_task-main_run-002_eeg.vhdr",
+          "n_volumes_kept": 367,
+          "n_pairs": 347,
+          "bpm": 81.1,
+          "irregular_fraction": 0.008,
+          "component": 0,
+          "bcg_removed": true,
+          "locked_uV_before": 16.7,
+          "locked_uV_after": 4.55
+        },
+        {
+          "fmri_file": "sub-22_ses-001_task-main_run-003_bold.nii.gz",
+          "eeg_file": "sub-22_ses-001_task-main_run-003_eeg.vhdr",
+          "n_volumes_kept": 367,
+          "n_pairs": 347,
+          "bpm": 82.0,
+          "irregular_fraction": 0.011,
+          "component": 1,
+          "bcg_removed": true,
+          "locked_uV_before": 15.44,
+          "locked_uV_after": 2.85
+        },
+        {
+          "fmri_file": "sub-22_ses-001_task-main_run-004_bold.nii.gz",
+          "eeg_file": "sub-22_ses-001_task-main_run-004_eeg.vhdr",
+          "n_volumes_kept": 367,
+          "n_pairs": 347,
+          "bpm": 79.8,
+          "irregular_fraction": 0.016,
+          "component": 1,
+          "bcg_removed": true,
+          "locked_uV_before": 14.11,
+          "locked_uV_after": 2.38
+        },
+        {
+          "fmri_file": "sub-22_ses-001_task-main_run-005_bold.nii.gz",
+          "eeg_file": "sub-22_ses-001_task-main_run-005_eeg.vhdr",
+          "n_volumes_kept": 367,
+          "n_pairs": 347,
+          "bpm": 79.8,
+          "irregular_fraction": 0.008,
+          "component": 0,
+          "bcg_removed": true,
+          "locked_uV_before": 14.76,
+          "locked_uV_after": 4.06
+        },
+        {
+          "fmri_file": "sub-22_ses-001_task-main_run-006_bold.nii.gz",
+          "eeg_file": "sub-22_ses-001_task-main_run-006_eeg.vhdr",
+          "n_volumes_kept": 367,
+          "n_pairs": 347,
+          "bpm": 79.4,
+          "irregular_fraction": 0.01,
+          "component": 0,
+          "bcg_removed": true,
+          "locked_uV_before": 13.56,
+          "locked_uV_after": 3.81
+        }
+      ],
+      "pairs": 2082,
+      "volumes": 2202
+    },
+    "sub-24": {
+      "runs": [
+        {
+          "fmri_file": "sub-24_ses-001_task-main_run-001_bold.nii.gz",
+          "eeg_file": "sub-24_ses-001_task-main_run-001_eeg.vhdr",
+          "n_volumes_kept": 367,
+          "n_pairs": 347,
+          "bpm": 68.5,
+          "irregular_fraction": 0.007,
+          "component": 0,
+          "bcg_removed": true,
+          "locked_uV_before": 24.85,
+          "locked_uV_after": 2.66
+        },
+        {
+          "fmri_file": "sub-24_ses-001_task-main_run-002_bold.nii.gz",
+          "eeg_file": "sub-24_ses-001_task-main_run-002_eeg.vhdr",
+          "n_volumes_kept": 367,
+          "n_pairs": 347,
+          "bpm": 67.9,
+          "irregular_fraction": 0.013,
+          "component": 0,
+          "bcg_removed": true,
+          "locked_uV_before": 24.17,
+          "locked_uV_after": 2.51
+        },
+        {
+          "fmri_file": "sub-24_ses-001_task-main_run-003_bold.nii.gz",
+          "eeg_file": "sub-24_ses-001_task-main_run-003_eeg.vhdr",
+          "n_volumes_kept": 367,
+          "n_pairs": 347,
+          "bpm": 66.7,
+          "irregular_fraction": 0.006,
+          "component": 0,
+          "bcg_removed": true,
+          "locked_uV_before": 23.9,
+          "locked_uV_after": 1.84
+        },
+        {
+          "fmri_file": "sub-24_ses-001_task-main_run-004_bold.nii.gz",
+          "eeg_file": "sub-24_ses-001_task-main_run-004_eeg.vhdr",
+          "n_volumes_kept": 367,
+          "n_pairs": 347,
+          "bpm": 66.1,
+          "irregular_fraction": 0.0,
+          "component": 0,
+          "bcg_removed": true,
+          "locked_uV_before": 24.56,
+          "locked_uV_after": 1.89
+        },
+        {
+          "fmri_file": "sub-24_ses-001_task-main_run-005_bold.nii.gz",
+          "eeg_file": "sub-24_ses-001_task-main_run-005_eeg.vhdr",
+          "n_volumes_kept": 367,
+          "n_pairs": 347,
+          "bpm": 66.4,
+          "irregular_fraction": 0.006,
+          "component": 0,
+          "bcg_removed": true,
+          "locked_uV_before": 24.24,
+          "locked_uV_after": 1.95
+        },
+        {
+          "fmri_file": "sub-24_ses-001_task-main_run-006_bold.nii.gz",
+          "eeg_file": "sub-24_ses-001_task-main_run-006_eeg.vhdr",
+          "n_volumes_kept": 367,
+          "n_pairs": 347,
+          "bpm": 63.6,
+          "irregular_fraction": 0.004,
+          "component": 0,
+          "bcg_removed": true,
+          "locked_uV_before": 23.5,
+          "locked_uV_after": 2.21
+        }
+      ],
+      "pairs": 2082,
+      "volumes": 2202
+    },
+    "sub-26": {
+      "runs": [
+        {
+          "fmri_file": "sub-26_ses-001_task-main_run-001_bold.nii.gz",
+          "eeg_file": "sub-26_ses-001_task-main_run-001_eeg.vhdr",
+          "n_volumes_kept": 367,
+          "n_pairs": 347,
+          "bpm": 61.7,
+          "irregular_fraction": 0.012,
+          "component": 0,
+          "bcg_removed": true,
+          "locked_uV_before": 14.43,
+          "locked_uV_after": 2.5
+        },
+        {
+          "fmri_file": "sub-26_ses-001_task-main_run-002_bold.nii.gz",
+          "eeg_file": "sub-26_ses-001_task-main_run-002_eeg.vhdr",
+          "n_volumes_kept": 367,
+          "n_pairs": 347,
+          "bpm": 118.1,
+          "irregular_fraction": 0.167,
+          "component": 3,
+          "bcg_removed": true,
+          "locked_uV_before": 9.66,
+          "locked_uV_after": 2.14
+        },
+        {
+          "fmri_file": "sub-26_ses-001_task-main_run-003_bold.nii.gz",
+          "eeg_file": "sub-26_ses-001_task-main_run-003_eeg.vhdr",
+          "n_volumes_kept": 367,
+          "n_pairs": 347,
+          "bpm": 124.0,
+          "irregular_fraction": 0.228,
+          "component": 0,
+          "bcg_removed": true,
+          "locked_uV_before": 9.53,
+          "locked_uV_after": 1.56
+        },
+        {
+          "fmri_file": "sub-26_ses-001_task-main_run-004_bold.nii.gz",
+          "eeg_file": "sub-26_ses-001_task-main_run-004_eeg.vhdr",
+          "n_volumes_kept": 367,
+          "n_pairs": 347,
+          "bpm": 58.1,
+          "irregular_fraction": 0.017,
+          "component": 0,
+          "bcg_removed": true,
+          "locked_uV_before": 14.11,
+          "locked_uV_after": 2.07
+        },
+        {
+          "fmri_file": "sub-26_ses-001_task-main_run-005_bold.nii.gz",
+          "eeg_file": "sub-26_ses-001_task-main_run-005_eeg.vhdr",
+          "n_volumes_kept": 367,
+          "n_pairs": 347,
+          "bpm": 114.5,
+          "irregular_fraction": 0.162,
+          "component": 3,
+          "bcg_removed": true,
+          "locked_uV_before": 9.85,
+          "locked_uV_after": 2.01
+        },
+        {
+          "fmri_file": "sub-26_ses-001_task-main_run-006_bold.nii.gz",
+          "eeg_file": "sub-26_ses-001_task-main_run-006_eeg.vhdr",
+          "n_volumes_kept": 367,
+          "n_pairs": 347,
+          "bpm": 114.5,
+          "irregular_fraction": 0.235,
+          "component": 0,
+          "bcg_removed": true,
+          "locked_uV_before": 10.98,
+          "locked_uV_after": 1.86
+        }
+      ],
+      "pairs": 2082,
+      "volumes": 2202
+    }
+  }
+}

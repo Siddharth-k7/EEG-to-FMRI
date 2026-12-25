@@ -1,0 +1,376 @@
+{
+  "dataset": "CN-EPFL (OpenNeuro ds002158)",
+  "variant": "paper",
+  "subjects": [
+    "sub-02",
+    "sub-04",
+    "sub-07",
+    "sub-08",
+    "sub-09",
+    "sub-10",
+    "sub-11",
+    "sub-12",
+    "sub-13",
+    "sub-14",
+    "sub-15",
+    "sub-16",
+    "sub-17",
+    "sub-18",
+    "sub-19",
+    "sub-20",
+    "sub-21",
+    "sub-22",
+    "sub-24",
+    "sub-26"
+  ],
+  "total_pairs": 6827,
+  "eeg_window_shape": [
+    64,
+    249
+  ],
+  "eeg_input_shape": [
+    20,
+    64,
+    249
+  ],
+  "fmri_shape": [
+    30,
+    64,
+    64
+  ],
+  "dtype": "float32",
+  "eeg_global_min": -4.551621913909912,
+  "eeg_global_max": 7.9371514320373535,
+  "channel_names": [
+    "Fp1",
+    "Fp2",
+    "F3",
+    "F4",
+    "C3",
+    "C4",
+    "P3",
+    "P4",
+    "O1",
+    "O2",
+    "F7",
+    "F8",
+    "T7",
+    "T8",
+    "P7",
+    "P8",
+    "Fz",
+    "Cz",
+    "Pz",
+    "Oz",
+    "FC1",
+    "FC2",
+    "CP1",
+    "CP2",
+    "FC5",
+    "FC6",
+    "CP5",
+    "CP6",
+    "TP9",
+    "TP10",
+    "POz",
+    "ECG",
+    "F1",
+    "F2",
+    "C1",
+    "C2",
+    "P1",
+    "P2",
+    "AF3",
+    "AF4",
+    "FC3",
+    "FC4",
+    "CP3",
+    "CP4",
+    "PO3",
+    "PO4",
+    "F5",
+    "F6",
+    "C5",
+    "C6",
+    "P5",
+    "P6",
+    "AF7",
+    "AF8",
+    "FT7",
+    "FT8",
+    "TP7",
+    "TP8",
+    "PO7",
+    "PO8",
+    "FT9",
+    "FT10",
+    "Fpz",
+    "CPz"
+  ],
+  "paper_split": {
+    "test": [
+      "sub-21",
+      "sub-22",
+      "sub-24",
+      "sub-26"
+    ],
+    "note": "the paper uses 16 train / 4 test people but does not say which 4; these are the last 4"
+  },
+  "settings": {
+    "TR_seconds": 1.28,
+    "bold_shift": 6,
+    "interval_eeg": 20,
+    "fft_bins_kept": 249,
+    "fft_bin_hz": 0.78125,
+    "fft_window_samples": 6400,
+    "eeg_sampling_hz": 5000,
+    "eeg_alignment": "windows from the first sample of the EEG file (repo behaviour)",
+    "eeg_cleaning": "none (repo behaviour)",
+    "fmri_downsampling": "DCT truncation 108x108x64 -> 64x64x30 (repo behaviour)",
+    "eeg_standardisation": "z-score across channels",
+    "fmri_standardisation": "min-max per volume to 0-1",
+    "pairing": "eeg[t-20:t] -> fmri[t], never across runs"
+  },
+  "per_subject": {
+    "sub-02": {
+      "runs": [
+        {
+          "fmri_file": "sub-02_ses-001_task-main_run-001_bold.nii.gz",
+          "eeg_file": "sub-02_ses-001_task-main_run-001_eeg.vhdr",
+          "n_volumes_kept": 364,
+          "n_pairs": 344
+        }
+      ],
+      "pairs": 344,
+      "volumes": 364
+    },
+    "sub-04": {
+      "runs": [
+        {
+          "fmri_file": "sub-04_ses-001_task-main_run-001_bold.nii.gz",
+          "eeg_file": "sub-04_ses-001_task-main_run-001_eeg.vhdr",
+          "n_volumes_kept": 364,
+          "n_pairs": 344
+        }
+      ],
+      "pairs": 344,
+      "volumes": 364
+    },
+    "sub-07": {
+      "runs": [
+        {
+          "fmri_file": "sub-07_ses-001_task-main_run-001_bold.nii.gz",
+          "eeg_file": "sub-07_ses-001_task-main_run-001_eeg.vhdr",
+          "n_volumes_kept": 364,
+          "n_pairs": 344
+        }
+      ],
+      "pairs": 344,
+      "volumes": 364
+    },
+    "sub-08": {
+      "runs": [
+        {
+          "fmri_file": "sub-08_ses-001_task-main_run-001_bold.nii.gz",
+          "eeg_file": "sub-08_ses-001_task-main_run-001_eeg.vhdr",
+          "n_volumes_kept": 364,
+          "n_pairs": 344
+        }
+      ],
+      "pairs": 344,
+      "volumes": 364
+    },
+    "sub-09": {
+      "runs": [
+        {
+          "fmri_file": "sub-09_ses-001_task-main_run-001_bold.nii.gz",
+          "eeg_file": "sub-09_ses-001_task-main_run-001_eeg.vhdr",
+          "n_volumes_kept": 364,
+          "n_pairs": 344
+        }
+      ],
+      "pairs": 344,
+      "volumes": 364
+    },
+    "sub-10": {
+      "runs": [
+        {
+          "fmri_file": "sub-10_ses-001_task-main_run-001_bold.nii.gz",
+          "eeg_file": "sub-10_ses-001_task-main_run-001_eeg.vhdr",
+          "n_volumes_kept": 364,
+          "n_pairs": 344
+        }
+      ],
+      "pairs": 344,
+      "volumes": 364
+    },
+    "sub-11": {
+      "runs": [
+        {
+          "fmri_file": "sub-11_ses-001_task-main_run-001_bold.nii.gz",
+          "eeg_file": "sub-11_ses-001_task-main_run-001_eeg.vhdr",
+          "n_volumes_kept": 364,
+          "n_pairs": 344
+        }
+      ],
+      "pairs": 344,
+      "volumes": 364
+    },
+    "sub-12": {
+      "runs": [
+        {
+          "fmri_file": "sub-12_ses-001_task-main_run-001_bold.nii.gz",
+          "eeg_file": "sub-12_ses-001_task-main_run-001_eeg.vhdr",
+          "n_volumes_kept": 364,
+          "n_pairs": 344
+        }
+      ],
+      "pairs": 344,
+      "volumes": 364
+    },
+    "sub-13": {
+      "runs": [
+        {
+          "fmri_file": "sub-13_ses-001_task-main_run-001_bold.nii.gz",
+          "eeg_file": "sub-13_ses-001_task-main_run-001_eeg.vhdr",
+          "n_volumes_kept": 364,
+          "n_pairs": 344
+        }
+      ],
+      "pairs": 344,
+      "volumes": 364
+    },
+    "sub-14": {
+      "runs": [
+        {
+          "fmri_file": "sub-14_ses-001_task-main_run-001_bold.nii.gz",
+          "eeg_file": "sub-14_ses-001_task-main_run-001_eeg.vhdr",
+          "n_volumes_kept": 364,
+          "n_pairs": 344
+        }
+      ],
+      "pairs": 344,
+      "volumes": 364
+    },
+    "sub-15": {
+      "runs": [
+        {
+          "fmri_file": "sub-15_ses-001_task-main_run-001_bold.nii.gz",
+          "eeg_file": "sub-15_ses-001_task-main_run-001_eeg.vhdr",
+          "n_volumes_kept": 364,
+          "n_pairs": 344
+        }
+      ],
+      "pairs": 344,
+      "volumes": 364
+    },
+    "sub-16": {
+      "runs": [
+        {
+          "fmri_file": "sub-16_ses-001_task-main_run-001_bold.nii.gz",
+          "eeg_file": "sub-16_ses-001_task-main_run-001_eeg.vhdr",
+          "n_volumes_kept": 364,
+          "n_pairs": 344
+        }
+      ],
+      "pairs": 344,
+      "volumes": 364
+    },
+    "sub-17": {
+      "runs": [
+        {
+          "fmri_file": "sub-17_ses-001_task-main_run-001_bold.nii.gz",
+          "eeg_file": "sub-17_ses-001_task-main_run-001_eeg.vhdr",
+          "n_volumes_kept": 364,
+          "n_pairs": 344
+        }
+      ],
+      "pairs": 344,
+      "volumes": 364
+    },
+    "sub-18": {
+      "runs": [
+        {
+          "fmri_file": "sub-18_ses-001_task-main_run-001_bold.nii.gz",
+          "eeg_file": "sub-18_ses-001_task-main_run-001_eeg.vhdr",
+          "n_volumes_kept": 364,
+          "n_pairs": 344
+        }
+      ],
+      "pairs": 344,
+      "volumes": 364
+    },
+    "sub-19": {
+      "runs": [
+        {
+          "fmri_file": "sub-19_ses-001_task-main_run-001_bold.nii.gz",
+          "eeg_file": "sub-19_ses-001_task-main_run-001_eeg.vhdr",
+          "n_volumes_kept": 311,
+          "n_pairs": 291
+        }
+      ],
+      "pairs": 291,
+      "volumes": 311
+    },
+    "sub-20": {
+      "runs": [
+        {
+          "fmri_file": "sub-20_ses-001_task-main_run-001_bold.nii.gz",
+          "eeg_file": "sub-20_ses-001_task-main_run-001_eeg.vhdr",
+          "n_volumes_kept": 364,
+          "n_pairs": 344
+        }
+      ],
+      "pairs": 344,
+      "volumes": 364
+    },
+    "sub-21": {
+      "runs": [
+        {
+          "fmri_file": "sub-21_ses-001_task-main_run-001_bold.nii.gz",
+          "eeg_file": "sub-21_ses-001_task-main_run-001_eeg.vhdr",
+          "n_volumes_kept": 364,
+          "n_pairs": 344
+        }
+      ],
+      "pairs": 344,
+      "volumes": 364
+    },
+    "sub-22": {
+      "runs": [
+        {
+          "fmri_file": "sub-22_ses-001_task-main_run-001_bold.nii.gz",
+          "eeg_file": "sub-22_ses-001_task-main_run-001_eeg.vhdr",
+          "n_volumes_kept": 364,
+          "n_pairs": 344
+        }
+      ],
+      "pairs": 344,
+      "volumes": 364
+    },
+    "sub-24": {
+      "runs": [
+        {
+          "fmri_file": "sub-24_ses-001_task-main_run-001_bold.nii.gz",
+          "eeg_file": "sub-24_ses-001_task-main_run-001_eeg.vhdr",
+          "n_volumes_kept": 364,
+          "n_pairs": 344
+        }
+      ],
+      "pairs": 344,
+      "volumes": 364
+    },
+    "sub-26": {
+      "runs": [
+        {
+          "fmri_file": "sub-26_ses-001_task-main_run-001_bold.nii.gz",
+          "eeg_file": "sub-26_ses-001_task-main_run-001_eeg.vhdr",
+          "n_volumes_kept": 364,
+          "n_pairs": 344
+        }
+      ],
+      "pairs": 344,
+      "volumes": 364
+    }
+  }
+}
